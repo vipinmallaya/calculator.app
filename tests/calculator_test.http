@@ -1,0 +1,132 @@
+@host=localhost
+@port=8020
+@baseURL={{host}}:{{port}}
+
+### Test Root Endpoint
+GET http://{{baseURL}}/
+
+### Test Health Check
+GET http://{{baseURL}}/health
+
+### Test Add - Positive Numbers
+POST http://{{baseURL}}/add
+Content-Type: application/json
+
+{
+    "a": 5,
+    "b": 3
+}
+
+### Test Add - Negative Numbers
+POST http://{{baseURL}}/add
+Content-Type: application/json
+
+{
+    "a": -5,
+    "b": -3
+}
+
+### Test Add - Mixed Numbers
+POST http://{{baseURL}}/add
+Content-Type: application/json
+
+{
+    "a": 10,
+    "b": -7
+}
+
+### Test Add - Decimal Numbers
+POST http://{{baseURL}}/add
+Content-Type: application/json
+
+{
+    "a": 2.5,
+    "b": 3.7
+}
+
+### Test Add - Zero
+POST http://{{baseURL}}/add
+Content-Type: application/json
+
+{
+    "a": 0,
+    "b": 15
+}
+
+### Test Subtract - Positive Numbers
+POST http://{{baseURL}}/subtract
+Content-Type: application/json
+
+{
+    "a": 10,
+    "b": 3
+}
+
+### Test Subtract - Negative Numbers
+POST http://{{baseURL}}/subtract
+Content-Type: application/json
+
+{
+    "a": -5,
+    "b": -3
+}
+
+### Test Subtract - Mixed Numbers
+POST http://{{baseURL}}/subtract
+Content-Type: application/json
+
+{
+    "a": 5,
+    "b": -3
+}
+
+### Test Subtract - Decimal Numbers
+POST http://{{baseURL}}/subtract
+Content-Type: application/json
+
+{
+    "a": 7.5,
+    "b": 2.3
+}
+
+### Test Subtract - Zero
+POST http://{{baseURL}}/subtract
+Content-Type: application/json
+
+{
+    "a": 10,
+    "b": 0
+}
+
+### Test Subtract - Result Negative
+POST http://{{baseURL}}/subtract
+Content-Type: application/json
+
+{
+    "a": 3,
+    "b": 10
+}
+
+### Test Invalid Input - Missing Field
+POST http://{{baseURL}}/add
+Content-Type: application/json
+
+{
+    "a": 5
+}
+
+### Test Invalid Input - Wrong Type
+POST http://{{baseURL}}/add
+Content-Type: application/json
+
+{
+    "a": "invalid",
+    "b": 3
+}
+
+### Test Invalid Input - Empty Body
+POST http://{{baseURL}}/add
+Content-Type: application/json
+
+{}
+
